@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+dist/
+release/
+desktop-server/
+.env*
+!.env.example
+*.log
+.DS_Store
+uploads/
+*.tsbuildinfo
