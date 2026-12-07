@@ -560,7 +560,7 @@ function JarvisDashboardBody({
   const ringOffset = ringCircumference - (healthScore / 100) * ringCircumference;
 
   return (
-    <div className="mx-auto w-full max-w-[1440px] space-y-4 p-4 md:p-6">
+    <div className="mx-auto w-full max-w-[1440px] space-y-4 p-3 sm:p-4 md:p-6">
       {error && (
         <div
           role="alert"
@@ -581,7 +581,7 @@ function JarvisDashboardBody({
 
       <div className="grid gap-4 lg:grid-cols-12">
         {/* LEFT COLUMN */}
-        <div className="space-y-4 lg:col-span-3">
+        <div className="order-2 space-y-4 lg:order-1 lg:col-span-3">
           {/* System Overview */}
           <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-cyan-500/25 dark:bg-[#081226]/90 dark:shadow-[0_0_24px_rgba(6,182,212,0.08)]">
             <div className="mb-3 flex items-center justify-between">
@@ -764,8 +764,8 @@ function JarvisDashboardBody({
         </div>
 
         {/* CENTER COLUMN — J.A.R.V.I.S. AI CORE HERO */}
-        <div className="space-y-4 lg:col-span-6">
-          <section className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-cyan-500/30 dark:bg-gradient-to-b dark:from-[#08152d] dark:to-[#060e1f] dark:shadow-[0_0_45px_rgba(34,211,238,0.12)]">
+        <div className="order-1 space-y-4 lg:order-2 lg:col-span-6">
+          <section className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 dark:border-cyan-500/30 dark:bg-gradient-to-b dark:from-[#08152d] dark:to-[#060e1f] dark:shadow-[0_0_45px_rgba(34,211,238,0.12)]">
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <div className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-700 dark:text-cyan-300">
@@ -843,7 +843,7 @@ function JarvisDashboardBody({
                       ? "Stop listening for voice command"
                       : "Start inline J.A.R.V.I.S. voice command"
                   }
-                  className="group relative flex h-60 w-60 items-center justify-center rounded-full focus:outline-none disabled:cursor-wait"
+                  className="group relative flex h-48 w-48 items-center justify-center rounded-full focus:outline-none disabled:cursor-wait sm:h-60 sm:w-60"
                 >
                   <span
                     className={`absolute inset-0 rounded-full border-2 border-dashed transition ${
@@ -864,8 +864,8 @@ function JarvisDashboardBody({
                         : "border-cyan-500/60 bg-cyan-500/10"
                     }`}
                   />
-                  <span className="relative flex h-36 w-36 flex-col items-center justify-center rounded-full border border-cyan-400/50 bg-gradient-to-b from-cyan-500/20 to-blue-600/25 shadow-[inset_0_0_30px_rgba(34,211,238,0.35)]">
-                    <span className="text-xl font-black tracking-[0.22em] text-cyan-700 dark:text-cyan-100">
+                  <span className="relative flex h-32 w-32 flex-col items-center justify-center rounded-full border border-cyan-400/50 bg-gradient-to-b from-cyan-500/20 to-blue-600/25 shadow-[inset_0_0_30px_rgba(34,211,238,0.35)] sm:h-36 sm:w-36">
+                    <span className="text-lg font-black tracking-[0.22em] text-cyan-700 sm:text-xl dark:text-cyan-100">
                       JARVIS
                     </span>
                     <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.25em] text-cyan-600 dark:text-cyan-300">
@@ -893,13 +893,13 @@ function JarvisDashboardBody({
           </section>
 
           {/* J.A.R.V.I.S. Console & Waveform */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-cyan-500/25 dark:bg-[#081226]/95">
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 dark:border-cyan-500/25 dark:bg-[#081226]/95">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-cyan-700 dark:text-cyan-300">
                 <Activity size={15} />
                 <span>J.A.R.V.I.S. AI CONSOLE</span>
               </div>
-              <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider">
+              <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider sm:gap-1.5">
                 {(["standby", "listening", "thinking", "speaking"] as const).map((state) => (
                   <span
                     key={state}
@@ -915,7 +915,7 @@ function JarvisDashboardBody({
               </div>
             </div>
 
-            <div className="mb-4 flex h-12 items-center justify-center gap-1.5 rounded-xl border border-slate-100 bg-slate-50 px-4 dark:border-cyan-500/15 dark:bg-[#050c1b]">
+            <div className="mb-4 flex h-12 items-center justify-center gap-1 rounded-xl border border-slate-100 bg-slate-50 px-2.5 sm:gap-1.5 sm:px-4 dark:border-cyan-500/15 dark:bg-[#050c1b]">
               {WAVEFORM_HEIGHTS.map((height, idx) => (
                 <span
                   key={idx}
@@ -929,7 +929,7 @@ function JarvisDashboardBody({
                         ? `${Math.max(25, (height * 60) / 100)}%`
                         : "20%",
                   }}
-                  className={`w-1.5 rounded-full transition-all duration-150 ${
+                  className={`w-1 rounded-full transition-all duration-150 sm:w-1.5 ${
                     consoleState === "listening" || consoleState === "speaking"
                       ? "animate-pulse bg-cyan-400 shadow-[0_0_8px_#22d3ee]"
                       : consoleState === "thinking"
@@ -963,47 +963,49 @@ function JarvisDashboardBody({
 
             <form
               onSubmit={handleCommandSubmit}
-              className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-2 dark:border-cyan-500/25 dark:bg-[#0d1930]"
+              className="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-2 sm:flex-row sm:items-center dark:border-cyan-500/25 dark:bg-[#0d1930]"
             >
               <input
                 type="text"
                 value={commandInput}
                 onChange={(e) => setCommandInput(e.target.value)}
-                placeholder="Command or ask J.A.R.V.I.S. (e.g. 'Summarize ZAP status' or 'Draft a guest reply')…"
+                placeholder="Command or ask J.A.R.V.I.S.…"
                 disabled={consoleState === "thinking"}
-                className="h-10 min-w-48 flex-1 bg-transparent px-3 text-xs outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500"
+                className="h-10 w-full min-w-0 bg-transparent px-3 text-sm outline-none placeholder:text-slate-400 sm:flex-1 sm:text-xs dark:placeholder:text-slate-500"
               />
-              <button
-                type="button"
-                onClick={toggleInlineVoice}
-                disabled={consoleState === "thinking"}
-                className={`flex h-10 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition disabled:opacity-45 ${
-                  consoleState === "listening"
-                    ? "border-red-500/45 bg-red-500/15 text-red-700 hover:bg-red-500/25 dark:text-red-200"
-                    : "border-cyan-500/35 bg-cyan-500/15 text-cyan-800 hover:bg-cyan-500/25 dark:text-cyan-200"
-                }`}
-              >
-                {consoleState === "listening" ? <MicOff size={14} /> : <Mic size={14} />}
-                <span>{consoleState === "listening" ? "Stop" : "Talk"}</span>
-              </button>
-              <button
-                type="submit"
-                disabled={consoleState === "thinking" || !commandInput.trim()}
-                className="flex h-10 items-center gap-1.5 rounded-xl bg-blue-600 px-4 text-xs font-semibold text-white transition hover:bg-blue-500 disabled:opacity-45"
-              >
-                {consoleState === "thinking" ? (
-                  <LoaderCircle size={14} className="animate-spin" />
-                ) : (
-                  <Send size={14} />
-                )}
-                <span>Execute</span>
-              </button>
+              <div className="flex w-full items-center gap-2 sm:w-auto">
+                <button
+                  type="button"
+                  onClick={toggleInlineVoice}
+                  disabled={consoleState === "thinking"}
+                  className={`flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition disabled:opacity-45 sm:flex-none ${
+                    consoleState === "listening"
+                      ? "border-red-500/45 bg-red-500/15 text-red-700 hover:bg-red-500/25 dark:text-red-200"
+                      : "border-cyan-500/35 bg-cyan-500/15 text-cyan-800 hover:bg-cyan-500/25 dark:text-cyan-200"
+                  }`}
+                >
+                  {consoleState === "listening" ? <MicOff size={14} /> : <Mic size={14} />}
+                  <span>{consoleState === "listening" ? "Stop" : "Talk"}</span>
+                </button>
+                <button
+                  type="submit"
+                  disabled={consoleState === "thinking" || !commandInput.trim()}
+                  className="flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-4 text-xs font-semibold text-white transition hover:bg-blue-500 disabled:opacity-45 sm:flex-none"
+                >
+                  {consoleState === "thinking" ? (
+                    <LoaderCircle size={14} className="animate-spin" />
+                  ) : (
+                    <Send size={14} />
+                  )}
+                  <span>Execute</span>
+                </button>
+              </div>
             </form>
           </section>
         </div>
 
         {/* RIGHT COLUMN */}
-        <div className="space-y-4 lg:col-span-3">
+        <div className="order-3 space-y-4 lg:col-span-3">
           <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-cyan-500/25 dark:bg-[#081226]/90">
             <h2 className="mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-700 dark:text-cyan-300">
               Quick Actions

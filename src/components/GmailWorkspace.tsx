@@ -242,7 +242,7 @@ function GmailWorkspaceBody() {
 
   return (
     <>
-      <div className="flex-1 overflow-y-auto px-4 py-5 md:px-6">
+      <div className="flex-1 overflow-y-auto px-3 py-4 sm:px-4 sm:py-5 md:px-6">
         <div className="mx-auto max-w-[1520px] space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm dark:border-cyan-500/20 dark:bg-[#081226]/90 dark:shadow-none">
             <div className="min-w-0">
@@ -302,7 +302,7 @@ function GmailWorkspaceBody() {
                     Add <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code> to{" "}
                     <code>.env.local</code>, add this Authorized Redirect URI in Google Cloud Console, and restart the server:
                   </p>
-                  <div className="rounded-xl bg-slate-100 px-3 py-2 font-mono text-xs text-slate-800 dark:bg-[#141e32] dark:text-slate-200">
+                  <div className="break-all rounded-xl bg-slate-100 px-3 py-2 font-mono text-xs text-slate-800 dark:bg-[#141e32] dark:text-slate-200">
                     {statusData?.redirectUri || "http://localhost:3000/api/integrations/gmail/callback"}
                   </div>
                 </div>
@@ -400,7 +400,7 @@ function GmailWorkspaceBody() {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search Gmail (e.g. from:airbnb, invoice)"
-                      className="h-9 flex-1 bg-transparent text-xs outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500"
+                      className="h-9 min-w-0 flex-1 bg-transparent text-xs outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500"
                     />
                     <button
                       type="submit"

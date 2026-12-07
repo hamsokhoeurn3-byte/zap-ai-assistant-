@@ -260,7 +260,7 @@ function PluginWorkspaceBody({ mode, user }: { mode: WorkspaceMode; user: AuthUs
 
   return (
     <>
-      <div className="flex-1 overflow-y-auto px-4 py-5 md:px-6">
+      <div className="flex-1 overflow-y-auto px-3 py-4 sm:px-4 sm:py-5 md:px-6">
         <div className="mx-auto max-w-[1520px] space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm dark:border-cyan-500/20 dark:bg-[#081226]/90 dark:shadow-none">
             <div className="min-w-0">
@@ -283,7 +283,7 @@ function PluginWorkspaceBody({ mode, user }: { mode: WorkspaceMode; user: AuthUs
               </p>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:justify-end">
               <div className="flex rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-cyan-500/20 dark:bg-[#0c1b36]">
                 <Link
                   href="/plugins"

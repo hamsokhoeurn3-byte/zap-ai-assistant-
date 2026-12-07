@@ -1218,7 +1218,7 @@ function ChatWorkspaceBody({ user }: { user: AuthUser }) {
   );
 
   return (
-    <div className="mx-auto flex h-[calc(100dvh-64px)] w-full max-w-[1440px] overflow-hidden">
+    <div className="mx-auto flex min-h-0 w-full max-w-[1440px] flex-1 overflow-hidden">
       {sidebarOpen && (
         <aside className="hidden h-full w-64 shrink-0 flex-col border-r border-slate-200 bg-white p-4 md:flex dark:border-cyan-500/20 dark:bg-[#081226]/95">
           {sidebarInner}
@@ -1238,7 +1238,7 @@ function ChatWorkspaceBody({ user }: { user: AuthUser }) {
       )}
 
       <section className="flex h-full min-w-0 flex-1 flex-col overflow-hidden">
-        <div className="flex h-12 shrink-0 items-center justify-between border-b border-slate-200 bg-white/70 px-4 md:px-6 dark:border-cyan-500/15 dark:bg-[#071024]/70">
+        <div className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-slate-200 bg-white/70 px-3 sm:px-4 md:px-6 dark:border-cyan-500/15 dark:bg-[#071024]/70">
           <div className="flex min-w-0 items-center gap-2.5">
             <button
               onClick={() => setMobileNavOpen(true)}
@@ -1283,14 +1283,15 @@ function ChatWorkspaceBody({ user }: { user: AuthUser }) {
                     }
                     setAutoSpeak((prev) => !prev);
                   }}
-                  className={`hidden items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition sm:flex ${
+                  aria-label={autoSpeak ? "Disable spoken replies" : "Enable spoken replies"}
+                  className={`flex items-center gap-1.5 rounded-lg border px-2 py-1 text-xs font-medium transition sm:px-2.5 ${
                     autoSpeak
                       ? "border-cyan-500/40 bg-cyan-500/15 text-cyan-700 dark:border-cyan-400/40 dark:text-cyan-200"
                       : "border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300"
                   }`}
                 >
                   {autoSpeak ? <Volume2 size={13} /> : <VolumeX size={13} />}
-                  <span>{autoSpeak ? "Voice On" : "Voice Off"}</span>
+                  <span className="hidden sm:inline">{autoSpeak ? "Voice On" : "Voice Off"}</span>
                 </button>
                 <button
                   type="button"
@@ -1302,7 +1303,7 @@ function ChatWorkspaceBody({ user }: { user: AuthUser }) {
                     stopDictation();
                     setShowJarvisVoice(true);
                   }}
-                  className="flex items-center gap-1.5 rounded-lg border border-cyan-500/35 bg-cyan-500/15 px-3 py-1 text-xs font-semibold text-cyan-800 transition hover:bg-cyan-500/25 dark:border-cyan-400/35 dark:text-cyan-200"
+                  className="flex shrink-0 items-center gap-1.5 rounded-lg border border-cyan-500/35 bg-cyan-500/15 px-2.5 py-1 text-xs font-semibold text-cyan-800 transition hover:bg-cyan-500/25 sm:px-3 dark:border-cyan-400/35 dark:text-cyan-200"
                 >
                   <AudioLines size={13} />
                   <span>Voice Core</span>
@@ -1312,7 +1313,7 @@ function ChatWorkspaceBody({ user }: { user: AuthUser }) {
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-4 py-6 md:px-8">
+        <div className="flex-1 overflow-y-auto px-3 py-4 sm:px-4 sm:py-6 md:px-8">
           <div className="mx-auto flex min-h-full w-full max-w-4xl flex-col">
             {activeGroup ? (
               groupLoading ? (
@@ -1346,7 +1347,7 @@ function ChatWorkspaceBody({ user }: { user: AuthUser }) {
                           </span>
                         </div>
                         <div
-                          className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-7 ${
+                          className={`max-w-[92%] rounded-2xl px-3.5 py-2.5 text-sm leading-6 sm:max-w-[85%] sm:px-4 sm:py-3 sm:leading-7 ${
                             isSelf
                               ? "bg-blue-600 text-white"
                               : "border border-slate-200 bg-white text-slate-800 shadow-sm dark:border-cyan-500/20 dark:bg-[#081226] dark:text-slate-200 dark:shadow-none"
@@ -1377,10 +1378,10 @@ function ChatWorkspaceBody({ user }: { user: AuthUser }) {
                 <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-500/25 bg-cyan-500/10 text-cyan-600 dark:text-cyan-300">
                   <Sparkles size={31} />
                 </div>
-                <h1 className="text-center text-3xl font-semibold tracking-tight md:text-4xl">
+                <h1 className="text-center text-2xl font-semibold tracking-tight sm:text-3xl md:text-4xl">
                   J.A.R.V.I.S. AI Assistant
                 </h1>
-                <p className="mx-auto mb-9 mt-3 max-w-lg text-center text-sm leading-6 text-slate-500 dark:text-slate-400">
+                <p className="mx-auto mb-7 mt-3 max-w-lg text-center text-xs leading-6 text-slate-500 sm:mb-9 sm:text-sm dark:text-slate-400">
                   Your workspace for guest communication, email drafts, Slack messages, and property operations.
                 </p>
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -1388,7 +1389,7 @@ function ChatWorkspaceBody({ user }: { user: AuthUser }) {
                     <button
                       key={item.title}
                       onClick={() => sendMessage(item.prompt)}
-                      className="rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:border-cyan-400/60 hover:bg-slate-50 dark:border-cyan-500/20 dark:bg-[#081226] dark:shadow-none dark:hover:border-cyan-400/40"
+                      className="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-cyan-400/60 hover:bg-slate-50 sm:p-5 dark:border-cyan-500/20 dark:bg-[#081226] dark:shadow-none dark:hover:border-cyan-400/40"
                     >
                       <item.icon size={21} className="mb-4 text-cyan-600 dark:text-cyan-300" />
                       <div className="text-sm font-semibold">{item.title}</div>
@@ -1412,7 +1413,7 @@ function ChatWorkspaceBody({ user }: { user: AuthUser }) {
                       </div>
                     )}
                     <div
-                      className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-7 ${
+                      className={`max-w-[92%] rounded-2xl px-3.5 py-2.5 text-sm leading-6 sm:max-w-[85%] sm:px-4 sm:py-3 sm:leading-7 ${
                         m.role === "user"
                           ? "bg-blue-600 text-white"
                           : "border border-slate-200 bg-white text-slate-800 shadow-sm dark:border-cyan-500/20 dark:bg-[#081226] dark:text-slate-200 dark:shadow-none"
@@ -1458,7 +1459,7 @@ function ChatWorkspaceBody({ user }: { user: AuthUser }) {
           </div>
         </div>
 
-        <div className="shrink-0 bg-slate-100 px-4 pb-4 pt-2 md:px-8 dark:bg-[#050b18]">
+        <div className="shrink-0 bg-slate-100 px-2.5 pb-3 pt-2 sm:px-4 sm:pb-4 md:px-8 dark:bg-[#050b18]">
           <div className="mx-auto w-full max-w-4xl">
             {error && (
               <div
@@ -1489,7 +1490,7 @@ function ChatWorkspaceBody({ user }: { user: AuthUser }) {
                   void handleFilesSelected(e.dataTransfer.files);
                 }
               }}
-              className="rounded-2xl border border-slate-200 bg-white p-2.5 shadow-lg shadow-slate-200/70 dark:border-cyan-500/25 dark:bg-[#081226] dark:shadow-2xl dark:shadow-black/20"
+              className="rounded-2xl border border-slate-200 bg-white p-2 shadow-lg shadow-slate-200/70 sm:p-2.5 dark:border-cyan-500/25 dark:bg-[#081226] dark:shadow-2xl dark:shadow-black/20"
             >
               {(pendingAttachments.length > 0 || uploadingFiles) && (
                 <div className="mb-2 flex flex-wrap items-center gap-2 border-b border-slate-100 pb-2.5 dark:border-white/10">
@@ -1539,14 +1540,14 @@ function ChatWorkspaceBody({ user }: { user: AuthUser }) {
                 </div>
               )}
 
-              <div className="flex items-end gap-2">
+              <div className="flex items-end gap-1.5 sm:gap-2">
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={loading || uploadingFiles || pendingAttachments.length >= 4}
                   aria-label="Upload photo or video"
                   title="Attach photo or video (max 25 MB)"
-                  className="mb-0.5 shrink-0 rounded-xl border border-slate-200 bg-slate-50 p-3 text-slate-600 transition hover:border-cyan-500/50 hover:text-cyan-700 disabled:cursor-not-allowed disabled:opacity-45 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300 dark:hover:border-cyan-400/40 dark:hover:text-cyan-200"
+                  className="mb-0.5 shrink-0 rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-slate-600 transition hover:border-cyan-500/50 hover:text-cyan-700 disabled:cursor-not-allowed disabled:opacity-45 sm:p-3 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300 dark:hover:border-cyan-400/40 dark:hover:text-cyan-200"
                 >
                   <ImagePlus size={17} />
                 </button>
@@ -1577,7 +1578,7 @@ function ChatWorkspaceBody({ user }: { user: AuthUser }) {
                       : "Ask J.A.R.V.I.S. AI Assistant or attach photo/video…"
                   }
                   rows={1}
-                  className="max-h-36 min-h-11 flex-1 resize-none overflow-y-auto bg-transparent px-3 py-2.5 text-sm leading-6 outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500"
+                  className="max-h-36 min-h-11 min-w-0 flex-1 resize-none overflow-y-auto bg-transparent px-2 py-2.5 text-sm leading-6 outline-none placeholder:text-slate-400 sm:px-3 dark:placeholder:text-slate-500"
                 />
                 {!activeGroup && (
                   <button
@@ -1585,7 +1586,7 @@ function ChatWorkspaceBody({ user }: { user: AuthUser }) {
                     onClick={toggleDictation}
                     aria-label={isDictating ? "Stop voice input" : "Start voice input"}
                     title={isDictating ? "Stop listening" : "Speak message"}
-                    className={`mb-0.5 shrink-0 rounded-xl border p-3 transition ${
+                    className={`mb-0.5 shrink-0 rounded-xl border p-2.5 transition sm:p-3 ${
                       isDictating
                         ? "animate-pulse border-cyan-500/60 bg-cyan-500/15 text-cyan-700 dark:border-cyan-400/60 dark:bg-cyan-500/20 dark:text-cyan-200"
                         : "border-slate-200 bg-slate-50 text-slate-600 hover:border-cyan-500/50 hover:text-cyan-700 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300 dark:hover:border-cyan-400/40 dark:hover:text-cyan-200"
@@ -1602,7 +1603,7 @@ function ChatWorkspaceBody({ user }: { user: AuthUser }) {
                     (!input.trim() && pendingAttachments.length === 0)
                   }
                   aria-label="Send message"
-                  className="mb-0.5 shrink-0 rounded-xl bg-blue-600 p-3 text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="mb-0.5 shrink-0 rounded-xl bg-blue-600 p-2.5 text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-40 sm:p-3"
                 >
                   {loading ? <LoaderCircle size={17} className="animate-spin" /> : <Send size={17} />}
                 </button>
