@@ -243,13 +243,14 @@ export async function POST(request: Request) {
         : ""
     }`;
 
-    const uploadDir = await getUploadDir();
+    const lastHasAttachments = (messages[messages.length - 1]?.attachments.length ?? 0) > 0;
+    const uploadDir = lastHasAttachments ? await getUploadDir() : null;
     const conversationContents: Content[] = await Promise.all(
       messages.map(async (m, idx) => {
         const parts: Part[] = [];
         const isLastMessage = idx === messages.length - 1;
 
-        if (isLastMessage && m.attachments.length > 0) {
+        if (isLastMessage && m.attachments.length > 0 && uploadDir) {
           for (const att of m.attachments) {
             if (!STORED_FILENAME_REGEX.test(att.storedName)) continue;
             const filePath = path.join(uploadDir, att.storedName);

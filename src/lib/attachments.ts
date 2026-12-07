@@ -1,4 +1,5 @@
 import { mkdir } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import type { RowDataPacket } from "mysql2";
 import pool from "@/lib/db";
@@ -66,9 +67,27 @@ export function getMimeFromStoredName(storedName: string): string {
 }
 
 export async function getUploadDir(): Promise<string> {
-  const dir = path.join(process.cwd(), "uploads", "chat");
-  await mkdir(dir, { recursive: true });
-  return dir;
+  const customDir = (process.env.UPLOAD_DIR || "").trim();
+  if (customDir) {
+    await mkdir(customDir, { recursive: true });
+    return customDir;
+  }
+
+  if (process.env.VERCEL === "1") {
+    const tmpDir = path.join(os.tmpdir(), "zap-ai-uploads", "chat");
+    await mkdir(tmpDir, { recursive: true });
+    return tmpDir;
+  }
+
+  const localDir = path.join(process.cwd(), "uploads", "chat");
+  try {
+    await mkdir(localDir, { recursive: true });
+    return localDir;
+  } catch {
+    const tmpDir = path.join(os.tmpdir(), "zap-ai-uploads", "chat");
+    await mkdir(tmpDir, { recursive: true });
+    return tmpDir;
+  }
 }
 
 export function parseAttachmentsJson(raw: unknown): MediaAttachment[] {
