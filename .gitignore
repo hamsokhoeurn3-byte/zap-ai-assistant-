@@ -9,4 +9,5 @@ desktop-server/
 *.log
 .DS_Store
 uploads/
+backups/
 *.tsbuildinfo
